@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-midnight: #101820;
+  --color-midnight-deep: #0b1117;
+  --color-panel: #192b35;
+  --color-panel-elevated: #1f3440;
+  --color-geo-teal: #70d6c4;
+  --color-terrain-amber: #d5a85b;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #101820;
+  color: #e6eef2;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom slim engineering scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #101820;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #284250;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #36596b;
+}
+
+/* MapLibre GL overrides to match Midnight / Panel palette */
+.maplibregl-ctrl-group {
+  background-color: #192b35 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+.maplibregl-ctrl-group button {
+  background-color: transparent !important;
+  color: #e6eef2 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.maplibregl-ctrl-group button:hover {
+  background-color: rgba(112, 214, 196, 0.14) !important;
+}
+
+.maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(0.9) hue-rotate(150deg) brightness(1.05);
+}
+
+.maplibregl-ctrl-attrib {
+  background-color: rgba(16, 24, 32, 0.82) !important;
+  color: #9cb2be !important;
+  font-size: 10px !important;
+  padding: 2px 6px !important;
+}
+
+.maplibregl-ctrl-attrib a {
+  color: #70d6c4 !important;
+}
+
+.maplibregl-popup-content {
+  background-color: #192b35 !important;
+  color: #e6eef2 !important;
+  border: 1px solid rgba(112, 214, 196, 0.25) !important;
+  border-radius: 6px !important;
+  padding: 10px 12px !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #192b35 !important;
+}
